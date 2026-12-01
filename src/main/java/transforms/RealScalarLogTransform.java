@@ -34,6 +34,11 @@ public class RealScalarLogTransform extends BEASTObject implements RealScalarTra
     }
 
     @Override
+    public boolean isContinuous() {
+        return true;
+    }
+
+    @Override
     public RealScalarParam<? extends Real> getStateNode() {
         return this.parameter;
     }

@@ -34,6 +34,11 @@ public class IntVectorIdentityTransform extends BEASTObject implements IntVector
     }
 
     @Override
+    public boolean isContinuous() {
+        return false;
+    }
+
+    @Override
     public IntVectorParam<? extends Int> getStateNode() {
         return this.parameter;
     }

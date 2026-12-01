@@ -119,6 +119,11 @@ public class SimplexTransform extends BEASTObject implements RealVectorTransform
     }
 
     @Override
+    public boolean isContinuous() {
+        return true;
+    }
+
+    @Override
     public SimplexParam getStateNode() {
         return this.parameter;
     }

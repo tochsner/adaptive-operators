@@ -22,7 +22,7 @@ public class RealVectorLogTransform extends BEASTObject implements RealVectorTra
     public Double[] get() {
         Double[] transformed = new Double[this.parameter.size()];
         for (int i = 0; i < this.parameter.size(); i++) {
-            transformed[i] = Math.log(this.parameter.get(i));
+            transformed[i] = Math.log(this.parameter.get(i) - this.parameter.getLower());
         }
         return transformed;
     }
@@ -30,8 +30,9 @@ public class RealVectorLogTransform extends BEASTObject implements RealVectorTra
     @Override
     public void set(Double[] value) {
         for (int i = 0; i < this.parameter.size(); i++) {
-            if (!Double.isFinite(Math.exp(value[i]))) throw new RuntimeException("NaN detection");
-            this.parameter.set(i, Math.exp(value[i]));
+            double element = Math.exp(value[i]) + this.parameter.getLower();
+            if (!Double.isFinite(element)) throw new RuntimeException("NaN detection");
+            this.parameter.set(i, element);
         }
     }
 
@@ -40,7 +41,7 @@ public class RealVectorLogTransform extends BEASTObject implements RealVectorTra
         double logCorrection = 0.0;
 
         for (int i = 0; i < this.parameter.size(); i++) {
-            logCorrection -= Math.log(this.parameter.get(i));
+            logCorrection -= Math.log(this.parameter.get(i) - this.parameter.getLower());
         }
 
         return logCorrection;
@@ -48,7 +49,12 @@ public class RealVectorLogTransform extends BEASTObject implements RealVectorTra
 
     @Override
     public double getLogJacobianCorrection(int index) {
-        return -Math.log(this.parameter.get(index));
+        return -Math.log(this.parameter.get(index) - this.parameter.getLower());
+    }
+
+    @Override
+    public boolean isContinuous() {
+        return true;
     }
 
     @Override

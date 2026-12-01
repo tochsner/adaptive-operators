@@ -32,6 +32,11 @@ public class RealScalarIdentityTransform extends BEASTObject implements RealScal
     }
 
     @Override
+    public boolean isContinuous() {
+        return true;
+    }
+
+    @Override
     public RealScalarParam<? extends Real> getStateNode() {
         return this.parameter;
     }

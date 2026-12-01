@@ -29,6 +29,7 @@ import transforms.IntVectorIdentityTransform;
 import transforms.RealScalarSigmoidTransform;
 import transforms.RealScalarLogTransform;
 import transforms.RealVectorLogTransform;
+import transforms.RealVectorSigmoidTransform;
 import transforms.SimplexTransform;
 import transforms.IntSimplexRoundTransform;
 import transforms.SimplexRoundTransform;
@@ -82,6 +83,7 @@ open module adaptiveoperators {
     exports weightoptimization;
     exports adapters;
     exports mala;
+    exports mcmc;
 
     provides beast.base.core.BEASTInterface with
             DistanceMatrixOperator,
@@ -141,6 +143,7 @@ open module adaptiveoperators {
             GuidedMixedPreconditionedCrankNicolsonOperator,
             SimplexRoundTransform,
             RealVectorLogTransform,
+            RealVectorSigmoidTransform,
             AdaptiveWeightOperator,
             ESSWeightAdaptationOperator,
             GroupESSWeightAdaptationOperator,

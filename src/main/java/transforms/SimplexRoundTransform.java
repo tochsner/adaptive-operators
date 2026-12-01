@@ -173,6 +173,11 @@ public class SimplexRoundTransform extends BEASTObject implements RealVectorTran
     }
 
     @Override
+    public boolean isContinuous() {
+        return false;
+    }
+
+    @Override
     public IntSimplexParam<? extends NonNegativeInt> getStateNode() {
         return this.parameter;
     }

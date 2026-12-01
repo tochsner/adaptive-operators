@@ -7,6 +7,8 @@ import beast.base.spec.inference.parameter.RealScalarParam;
 
 public class RealScalarSigmoidTransform extends BEASTObject implements RealScalarTransform<RealScalarParam<? extends UnitInterval>> {
 
+    private static final double ODDS_OFFSET = 1e-6;
+
     public final Input<? extends RealScalarParam<? extends UnitInterval>> parameterInput = new Input<>("parameter", "");
 
     private RealScalarParam<? extends UnitInterval> parameter;
@@ -19,18 +21,24 @@ public class RealScalarSigmoidTransform extends BEASTObject implements RealScala
     @Override
     public Double get() {
         double p = this.parameter.get();
-        return Math.log(1e-6 + p / (1.0 - p));
+        return Math.log(this.ODDS_OFFSET + p / (1.0 - p));
     }
 
     @Override
     public void set(Double value) {
-        this.parameter.set(1.0 / (1.0 + Math.exp(-value)));
+        double odds = Math.exp(value) - this.ODDS_OFFSET;
+        this.parameter.set(odds / (1.0 + odds));
     }
 
     @Override
     public double getLogJacobianCorrection() {
         double p = this.parameter.get();
-        return -Math.log(p) - Math.log(1.0 - p);
+        return -Math.log(1.0 - p) - Math.log(p + this.ODDS_OFFSET * (1.0 - p));
+    }
+
+    @Override
+    public boolean isContinuous() {
+        return true;
     }
 
     @Override

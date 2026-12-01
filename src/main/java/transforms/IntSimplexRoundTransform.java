@@ -45,6 +45,11 @@ public class IntSimplexRoundTransform extends BEASTObject implements IntVectorTr
     }
 
     @Override
+    public boolean isContinuous() {
+        return false;
+    }
+
+    @Override
     public IntSimplexParam<? extends NonNegativeInt> getStateNode() {
         return this.parameter;
     }

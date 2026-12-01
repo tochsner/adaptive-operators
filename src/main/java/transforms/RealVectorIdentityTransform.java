@@ -39,6 +39,11 @@ public class RealVectorIdentityTransform extends BEASTObject implements RealVect
     }
 
     @Override
+    public boolean isContinuous() {
+        return true;
+    }
+
+    @Override
     public RealVectorParam<? extends Real> getStateNode() {
         return this.parameter;
     }
